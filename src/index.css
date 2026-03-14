@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@layer theme {
+  :root {
+    --color-popx-purple: #6C25FF;
+    --color-popx-light-purple: #CBC9FF;
+    --color-popx-grey: #CBCBCB;
+    --color-popx-bg: #F7F8F9;
+    --color-popx-text: #1D2226;
+    --color-popx-text-secondary: #6B7280;
+  }
+}
+
+@theme {
+  --color-primary: var(--color-popx-purple);
+  --color-secondary: var(--color-popx-light-purple);
+  --color-muted: var(--color-popx-grey);
+}
+
+body {
+  background-color: #f3f4f6;
+  color: var(--color-popx-text);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden; /* Prevent body scrolling */
+  height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  height: 100%;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Input Styles to match the border-label look */
+.input-container {
+  position: relative;
+  margin-top: 12px;
+  margin-bottom: 24px;
+}
+
+.input-label {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  background: white;
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--color-popx-purple);
+  z-index: 10;
+}
+
+.custom-input {
+  width: 100%;
+  border: 1px solid #D1D5DB;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 15px;
+  outline: none;
+  background: white;
+}
+
+.custom-input:focus {
+  border-color: var(--color-popx-purple);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-transition {
+  animation: fadeIn 0.3s ease-out forwards;
+}
